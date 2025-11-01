@@ -1,0 +1,19 @@
+// proof_circuit.zok
+
+// Import the Pedersen hash function from the standard library.
+import "hashes/pedersen/pedersen" as pedersen;
+
+// The 'main' function defines our proof.
+// 'private field secret' is the informant's ID.
+// 'public field publicHash' is the known hash we are checking against.
+def main(private field secret, public field publicHash) {
+    
+    // Calculate the Pedersen hash of the secret.
+    // It takes an array of fields and returns a single field element.
+    field h = pedersen([secret]);
+
+    // This is the constraint: the calculated hash must equal the public hash.
+    assert(h == publicHash);
+
+    return;
+}

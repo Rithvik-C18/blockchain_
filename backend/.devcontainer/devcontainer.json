@@ -1,0 +1,27 @@
+{
+	"name": "ZoKrates Dev Container",
+	"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+	
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {}
+	},
+
+	// This command will run ONCE after the container is created.
+	// It downloads and installs ZoKrates correctly inside our environment.
+	"postCreateCommand": "curl -LSfs get.zokrates.tech | sh && export PATH=$PATH:/root/.zokrates/bin",
+
+	// Tell VS Code to install the Solidity extension inside the container
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"juanblanco.solidity"
+			]
+		}
+	},
+
+	// Forward the ports for our frontend and Hardhat node
+	"forwardPorts": [5173, 8545],
+
+	// Keep the container running even if the VS Code window is closed
+	"runArgs": ["--init", "--privileged"]
+}
