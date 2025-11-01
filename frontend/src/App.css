@@ -1,0 +1,104 @@
+body {
+    background-color: #282c34;
+    color: white;
+    font-family: sans-serif;
+}
+.App {
+    padding: 2rem;
+}
+.component {
+    background-color: #3a404a;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+input, select, button {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: none;
+}
+button {
+    cursor: pointer;
+    background-color: #61dafb;
+    color: #282c34;
+    font-weight: bold;
+}
+.message {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background-color: #4a505c;
+    border-radius: 4px;
+    word-wrap: break-word;
+}
+.evidence-list {
+    list-style: none;
+    padding: 0;
+}
+.evidence-item {
+    background-color: #282c34;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.evidence-item p {
+    margin: 0.5rem 0;
+}
+.evidence-item a {
+    color: #61dafb;
+    text-decoration: none;
+    font-weight: bold;
+}
+.evidence-actions {
+    margin-top: 1rem;
+}
+.log-view-btn {
+    background-color: #f0ad4e;
+}
+.custody-trail {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #3a404a;
+    border-radius: 4px;
+    border: 1px solid #555;
+}
+.custody-trail ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+.custody-trail li {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #4a505c;
+}
+.custody-trail li:last-child {
+    border-bottom: none;
+}
+.status-tag {
+    float: right;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.status-tag.admissible {
+    background-color: #28a745;
+    color: white;
+}
+.status-tag.inadmissible {
+    background-color: #dc3545;
+    color: white;
+}
+.judge-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #4a505c;
+}
+.admissible-btn {
+    background-color: #28a745;
+}
+.inadmissible-btn {
+    background-color: #dc3545;
+    color: white;
+}
