@@ -52,11 +52,17 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h1>LexisChain</h1>
-        {account ? (
-          <p><strong>Connected:</strong> {account}</p>
-        ) : (
-          <button onClick={connectWallet}>Connect Wallet</button>
-        )}
+        <div className="wallet-info">
+          {account ? (
+            <div className="wallet-address">
+              Connected: {account.slice(0, 6)}...{account.slice(-4)}
+            </div>
+          ) : (
+            <button onClick={connectWallet} className="btn-primary">
+              Connect Wallet
+            </button>
+          )}
+        </div>
       </header>
       <main>
         <Routes>

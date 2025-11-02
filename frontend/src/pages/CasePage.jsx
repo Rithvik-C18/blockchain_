@@ -100,24 +100,31 @@ function CasePage({ provider, account }) {
     return (
         <div>
             {isTxLoading && <LoadingModal message={txMessage} />}
-            <Link to="/" className="back-link">&larr; Back to Dashboard</Link>
+            <Link to="/" className="back-link">← Back to Dashboard</Link>
             
             <div className="case-header component">
-                <h2>{caseName}</h2>
-                <p><strong>Status:</strong> {STATUS_MAP[currentStatus]}</p>
-                <p><strong>Address:</strong> {caseAddress}</p>
+                <h2>⚖️ {caseName}</h2>
+                <p><strong>Status:</strong> <span className="status-tag">{STATUS_MAP[currentStatus]}</span></p>
+                <p><strong>Contract Address:</strong> <code>{caseAddress}</code></p>
             </div>
 
             {contract && (
                 <>
                     {isJudge && (
                         <div className="component">
-                            <h3>Judge Controls: Change Case Status</h3>
-                            <select value={currentStatus} onChange={(e) => handleSetStatus(parseInt(e.target.value))}>
-                                {STATUS_MAP.map((status, index) => (
-                                    <option key={index} value={index}>{status}</option>
-                                ))}
-                            </select>
+                            <h3>👨‍⚖️ Judge Controls: Change Case Status</h3>
+                            <div className="form-group">
+                                <label htmlFor="statusSelect">Case Status</label>
+                                <select 
+                                    id="statusSelect"
+                                    value={currentStatus} 
+                                    onChange={(e) => handleSetStatus(parseInt(e.target.value))}
+                                >
+                                    {STATUS_MAP.map((status, index) => (
+                                        <option key={index} value={index}>{status}</option>
+                                    ))}
+                                </select>
+                            </div>
                         </div>
                     )}
 

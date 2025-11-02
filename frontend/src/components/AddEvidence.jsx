@@ -39,11 +39,36 @@ function AddEvidence({ contract, onTransaction }) {
 
     return (
         <div className="component">
-            <h3>Add New Evidence (Lawyer/Investigator Only)</h3>
-            <form onSubmit={handleSubmit}>
-                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} required placeholder="Evidence Description"/>
-                <input type="file" onChange={(e) => setFile(e.target.files[0])} required />
-                <button type="submit">Submit Evidence</button>
+            <h3>📄 Add New Evidence</h3>
+            <p className="text-gray-600">Upload evidence to be stored on the blockchain (Lawyer/Investigator Only)</p>
+            <form onSubmit={handleSubmit} className="grid">
+                <div className="form-group">
+                    <label htmlFor="evidenceDesc">Evidence Description</label>
+                    <input 
+                        id="evidenceDesc"
+                        type="text" 
+                        value={description} 
+                        onChange={(e) => setDescription(e.target.value)} 
+                        required 
+                        placeholder="Describe the evidence..."
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="evidenceFile">Select File</label>
+                    <input 
+                        id="evidenceFile"
+                        type="file" 
+                        onChange={(e) => setFile(e.target.files[0])} 
+                        required 
+                        accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
+                    />
+                    <small style={{color: 'var(--gray-500)', fontSize: '0.875rem'}}>
+                        Supported formats: PDF, DOC, DOCX, JPG, PNG, TXT
+                    </small>
+                </div>
+                <button type="submit" className="btn-primary">
+                    📤 Submit Evidence
+                </button>
             </form>
         </div>
     );

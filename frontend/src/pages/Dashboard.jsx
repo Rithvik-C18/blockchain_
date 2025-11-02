@@ -82,28 +82,60 @@ function Dashboard({ provider, account }) {
   return (
     <div>
       {isLoading && <LoadingModal message={message} />}
+      
       <div className="component">
-        <h3>Create a New Case</h3>
-        <form onSubmit={handleCreateCase}>
-          <input type="text" placeholder="Case Name (e.g., State v. Smith)" value={newCaseName} onChange={(e) => setNewCaseName(e.target.value)} required />
-          <input type="text" placeholder="Initial Judge Address" value={newJudgeAddress} onChange={(e) => setNewJudgeAddress(e.target.value)} required />
-          <button type="submit">Create Case</button>
+        <h3>📝 Create a New Case</h3>
+        <form onSubmit={handleCreateCase} className="grid">
+          <div className="form-group">
+            <label htmlFor="caseName">Case Name</label>
+            <input 
+              id="caseName"
+              type="text" 
+              placeholder="e.g., State v. Smith" 
+              value={newCaseName} 
+              onChange={(e) => setNewCaseName(e.target.value)} 
+              required 
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="judgeAddress">Initial Judge Address</label>
+            <input 
+              id="judgeAddress"
+              type="text" 
+              placeholder="0x..." 
+              value={newJudgeAddress} 
+              onChange={(e) => setNewJudgeAddress(e.target.value)} 
+              required 
+            />
+          </div>
+          <button type="submit" className="btn-primary">
+            ⚖️ Create Case
+          </button>
         </form>
         {/* Display message if it's not a loading message */}
-        {!isLoading && message && <p className="message">{message}</p>}
+        {!isLoading && message && (
+          <div className={`message ${message.includes('Error') ? 'error' : 'success'}`}>
+            {message}
+          </div>
+        )}
       </div>
 
       <div className="component">
-        <h3>Existing Cases</h3>
+        <h3>📋 Existing Cases</h3>
         {cases.length === 0 ? (
-          <p>No cases found. Create one to get started.</p>
+          <div className="message info">
+            <p>No cases found. Create your first case to get started with the LexisChain evidence management system.</p>
+          </div>
         ) : (
           <ul className="case-list">
             {cases.map((c) => (
-              <li key={c.address}>
+              <li key={c.address} className="case-item">
                 <Link to={`/case/${c.address}`}>
-                  <strong>{c.name}</strong>
-                  <span>{c.address}</span>
+                  <div>
+                    <strong>{c.name}</strong>
+                    <span>{c.address}</span>
+                  </div>
+                  <div>→</div>
                 </Link>
               </li>
             ))}
